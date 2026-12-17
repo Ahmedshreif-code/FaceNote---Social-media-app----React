@@ -1,0 +1,162 @@
+@import "tailwindcss";
+ @plugin "daisyui" {
+  themes: light --default;
+ }
+
+ .toast-progress-container {
+   position: relative;
+   overflow: hidden;
+   border-radius: 14px;
+ }
+
+ .toast-progress-track {
+   position: absolute;
+   right: 0;
+   bottom: 0;
+   left: 0;
+   height: 3px;
+   overflow: hidden;
+   pointer-events: none;
+ }
+
+ .toast-progress-fill {
+   display: block;
+   width: 100%;
+   height: 100%;
+   transform-origin: left;
+   animation: toast-progress-countdown 3s linear forwards;
+ }
+
+ .toast-progress-container:hover .toast-progress-fill {
+   animation-play-state: paused;
+ }
+
+ .toast-progress-fill--success {
+   background: linear-gradient(to right, #16a34a, #86efac);
+ }
+
+ .toast-progress-fill--error {
+   background: linear-gradient(to right, #dc2626, #fca5a5);
+ }
+
+ .toast-progress-fill--blank,
+ .toast-progress-fill--loading,
+ .toast-progress-fill--custom {
+   background: linear-gradient(to right, #548fa5, #91c5d7);
+ }
+
+ @keyframes toast-progress-countdown {
+   to {
+     transform: scaleX(0);
+   }
+ }
+
+.face__eyes,
+.face__eye-lid,
+.face__mouth-left,
+.face__mouth-right,
+.face__nose,
+.face__pupil {
+  animation: eyes 1s 0.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.face__eye-lid,
+.face__pupil {
+  animation-duration: 4s;
+  animation-delay: 1.3s;
+  animation-iteration-count: infinite;
+}
+
+.face__eye-lid {
+  animation-name: eye-lid;
+}
+
+.face__mouth-left,
+.face__mouth-right {
+  animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.face__mouth-left {
+  animation-name: mouth-left;
+}
+
+.face__mouth-right {
+  animation-name: mouth-right;
+}
+
+.face__nose {
+  animation-name: nose;
+}
+
+.face__pupil {
+  animation-name: pupil;
+}
+
+/* Animations */
+
+@keyframes eye-lid {
+  from, 40%, 45%, to {
+    transform: translateY(0);
+  }
+
+  42.5% {
+    transform: translateY(17.5px);
+  }
+}
+
+@keyframes eyes {
+  from {
+    transform: translateY(112.5px);
+  }
+
+  to {
+    transform: translateY(15px);
+  }
+}
+
+@keyframes pupil {
+  from, 37.5%, 40%, 45%, 87.5%, to {
+    stroke-dashoffset: 0;
+    transform: translate(0, 0);
+  }
+
+  12.5%, 25%, 62.5%, 75% {
+    stroke-dashoffset: 0;
+    transform: translate(-35px, 0);
+  }
+
+  42.5% {
+    stroke-dashoffset: 35;
+    transform: translate(0, 17.5px);
+  }
+}
+
+@keyframes mouth-left {
+  from, 50% {
+    stroke-dashoffset: -102;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mouth-right {
+  from, 50% {
+    stroke-dashoffset: 102;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nose {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(0, 22.5px);
+  }
+}
